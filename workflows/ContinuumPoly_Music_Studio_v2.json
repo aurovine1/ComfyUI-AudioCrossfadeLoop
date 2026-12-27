@@ -1,0 +1,5674 @@
+{
+  "id": "62c85d03-6b26-4cc6-8e18-bf3878bc5203",
+  "revision": 0,
+  "last_node_id": 79,
+  "last_link_id": 99,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        320,
+        98
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "ckpt_name",
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5,
+            7
+          ]
+        },
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            8,
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "stable-audio-one-model.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "stable-audio-one-model.safetensors"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        150
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "t5base-model.safetensors",
+        "stable_audio",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "t5base-model.safetensors",
+        "type": "stable_audio",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        0,
+        310
+      ],
+      "size": [
+        320,
+        140
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            11,
+            13
+          ]
+        }
+      ],
+      "title": "Shared Negative Prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "chord changes, key change, dissonance, drums, kick, percussion, bassline, harsh noise, distortion, abrupt ending"
+      ],
+      "widgets_values_named": {
+        "text": "chord changes, key change, dissonance, drums, kick, percussion, bassline, harsh noise, distortion, abrupt ending"
+      }
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        0
+      ],
+      "size": [
+        347.011328125,
+        140
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Ch 1 Positive Pad Prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "warm analog string pad and soft ethereal choral drone, single sustained D minor root and fifth, no chord changes, slow filter swell, spacious reverb, key of D minor, no drums, no percussion"
+      ],
+      "widgets_values_named": {
+        "text": "warm analog string pad and soft ethereal choral drone, single sustained D minor root and fifth, no chord changes, slow filter swell, spacious reverb, key of D minor, no drums, no percussion"
+      }
+    },
+    {
+      "id": 11,
+      "type": "EmptyLatentAudio",
+      "pos": [
+        400,
+        180
+      ],
+      "size": [
+        320,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "seconds",
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Ch 1 Length (46.5s)",
+      "properties": {
+        "Node name for S&R": "EmptyLatentAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        46.5,
+        1
+      ],
+      "widgets_values_named": {
+        "seconds": 46.5,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [
+        780,
+        0
+      ],
+      "size": [
+        315,
+        262
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Ch 1 Sampler",
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        330534117653688,
+        "fixed",
+        60,
+        7.5,
+        "dpmpp_2m_sde",
+        "karras",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 330534117653688,
+        "control_after_generate": "fixed",
+        "steps": 60,
+        "cfg": 7.5,
+        "sampler_name": "dpmpp_2m_sde",
+        "scheduler": "karras",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 13,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1130,
+        0
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 16
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "AudioCrossfadeLoop",
+      "pos": [
+        1370,
+        0
+      ],
+      "size": [
+        270,
+        298
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 17
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "crossfade_seconds",
+          "name": "crossfade_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "crossfade_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "trim_edges_seconds",
+          "name": "trim_edges_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "trim_edges_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "curve",
+          "name": "curve",
+          "type": "COMBO",
+          "widget": {
+            "name": "curve"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fade_in_seconds",
+          "name": "fade_in_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fade_in_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fade_out_seconds",
+          "name": "fade_out_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fade_out_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "normalize_peak",
+          "name": "normalize_peak",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "normalize_peak"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_peak_db",
+          "name": "target_peak_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_peak_db"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_depth",
+          "name": "auto_pan_depth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_period_seconds",
+          "name": "auto_pan_period_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_period_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_phase_deg",
+          "name": "auto_pan_phase_deg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_phase_deg"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Ch 1 Seamless Loop (46.5s -> 300s)",
+      "properties": {
+        "Node name for S&R": "AudioCrossfadeLoop",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        300,
+        2.5,
+        0.25,
+        "equal_power",
+        2,
+        5,
+        true,
+        -3,
+        0.45,
+        23,
+        0
+      ],
+      "widgets_values_named": {
+        "target_seconds": 300,
+        "crossfade_seconds": 2.5,
+        "trim_edges_seconds": 0.25,
+        "curve": "equal_power",
+        "fade_in_seconds": 2,
+        "fade_out_seconds": 5,
+        "normalize_peak": true,
+        "target_peak_db": -3,
+        "auto_pan_depth": 0.45,
+        "auto_pan_period_seconds": 23,
+        "auto_pan_phase_deg": 0
+      }
+    },
+    {
+      "id": 15,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        1670,
+        0
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 18
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            19,
+            71
+          ]
+        }
+      ],
+      "title": "Ch 1 Volume (-6 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -6
+      ],
+      "widgets_values_named": {
+        "volume": -6
+      }
+    },
+    {
+      "id": 25,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        440,
+        880
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 77
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            29,
+            72
+          ]
+        }
+      ],
+      "title": "Ch 3 Volume (-6 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -6
+      ],
+      "widgets_values_named": {
+        "volume": -6
+      }
+    },
+    {
+      "id": 30,
+      "type": "CLIPTextEncode",
+      "pos": [
+        400,
+        410
+      ],
+      "size": [
+        381.983984375,
+        140
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            34
+          ]
+        }
+      ],
+      "title": "Ch 2 Positive Texture Prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "ethereal voices, gentle granular shimmer, airy atmosphere, subtle tape hiss, continuous, key is D minor, 65 bpm, no drums"
+      ],
+      "widgets_values_named": {
+        "text": "ethereal voices, gentle granular shimmer, airy atmosphere, subtle tape hiss, continuous, key is D minor, 65 bpm, no drums"
+      }
+    },
+    {
+      "id": 31,
+      "type": "EmptyLatentAudio",
+      "pos": [
+        400,
+        590
+      ],
+      "size": [
+        320,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "seconds",
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "Ch 2 Length (46s)",
+      "properties": {
+        "Node name for S&R": "EmptyLatentAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        46,
+        1
+      ],
+      "widgets_values_named": {
+        "seconds": 46,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 32,
+      "type": "KSampler",
+      "pos": [
+        780,
+        410
+      ],
+      "size": [
+        315,
+        262
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 34
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 35
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "Ch 2 Sampler",
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        984283025320046,
+        "fixed",
+        60,
+        7,
+        "dpmpp_2m_sde",
+        "karras",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 984283025320046,
+        "control_after_generate": "fixed",
+        "steps": 60,
+        "cfg": 7,
+        "sampler_name": "dpmpp_2m_sde",
+        "scheduler": "karras",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 33,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1130,
+        410
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 36
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 34,
+      "type": "AudioCrossfadeLoop",
+      "pos": [
+        1370,
+        410
+      ],
+      "size": [
+        270,
+        298
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 37
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "crossfade_seconds",
+          "name": "crossfade_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "crossfade_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "trim_edges_seconds",
+          "name": "trim_edges_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "trim_edges_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "curve",
+          "name": "curve",
+          "type": "COMBO",
+          "widget": {
+            "name": "curve"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fade_in_seconds",
+          "name": "fade_in_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fade_in_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fade_out_seconds",
+          "name": "fade_out_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fade_out_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "normalize_peak",
+          "name": "normalize_peak",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "normalize_peak"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_peak_db",
+          "name": "target_peak_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_peak_db"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_depth",
+          "name": "auto_pan_depth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_period_seconds",
+          "name": "auto_pan_period_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_period_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "auto_pan_phase_deg",
+          "name": "auto_pan_phase_deg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "auto_pan_phase_deg"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            38
+          ]
+        }
+      ],
+      "title": "Ch 2 Seamless Loop (46s -> 300s)",
+      "properties": {
+        "Node name for S&R": "AudioCrossfadeLoop",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        300,
+        2.5,
+        0.25,
+        "equal_power",
+        2,
+        5,
+        true,
+        -3,
+        0.45,
+        23,
+        180
+      ],
+      "widgets_values_named": {
+        "target_seconds": 300,
+        "crossfade_seconds": 2.5,
+        "trim_edges_seconds": 0.25,
+        "curve": "equal_power",
+        "fade_in_seconds": 2,
+        "fade_out_seconds": 5,
+        "normalize_peak": true,
+        "target_peak_db": -3,
+        "auto_pan_depth": 0.45,
+        "auto_pan_period_seconds": 23,
+        "auto_pan_phase_deg": 180
+      }
+    },
+    {
+      "id": 35,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        1670,
+        410
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 38
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            43,
+            73
+          ]
+        }
+      ],
+      "title": "Ch 2 Volume (-9 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -9
+      ],
+      "widgets_values_named": {
+        "volume": -9
+      }
+    },
+    {
+      "id": 40,
+      "type": "AudioMerge",
+      "pos": [
+        2000,
+        20
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 19
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 29
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "merge_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "Mix: Pad + Bass",
+      "properties": {
+        "Node name for S&R": "AudioMerge",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "widgets_values_named": {
+        "merge_method": "add"
+      }
+    },
+    {
+      "id": 41,
+      "type": "AudioMerge",
+      "pos": [
+        2260,
+        90
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 41
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 50
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "merge_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            83
+          ]
+        }
+      ],
+      "title": "Mix: Ch 1-4",
+      "properties": {
+        "Node name for S&R": "AudioMerge",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "widgets_values_named": {
+        "merge_method": "add"
+      }
+    },
+    {
+      "id": 43,
+      "type": "AudioMerge",
+      "pos": [
+        2000,
+        160
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 43
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 49
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "merge_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "Mix: Texture + Arp",
+      "properties": {
+        "Node name for S&R": "AudioMerge",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "widgets_values_named": {
+        "merge_method": "add"
+      }
+    },
+    {
+      "id": 49,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        1200,
+        1380
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 80
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            49,
+            74
+          ]
+        }
+      ],
+      "title": "Ch 4 Volume (-7 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -7
+      ],
+      "widgets_values_named": {
+        "volume": -7
+      }
+    },
+    {
+      "id": 50,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3560,
+        20
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 65
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "title": "Save Stem 01 (Pad Bed)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/01_pad",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/01_pad",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 51,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3890,
+        20
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 66
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Stem 02 (Bass 11-Step)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/02_bass",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/02_bass",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 52,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3560,
+        200
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 67
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Stem 03 (Texture FX)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/03_texture",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/03_texture",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 53,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3890,
+        200
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 68
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Stem 04 (Arp 13-Step)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/04_arp",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/04_arp",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 54,
+      "type": "AudioStemSwitch",
+      "pos": [
+        2780,
+        90
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mix_audio",
+          "name": "mix_audio",
+          "type": "AUDIO",
+          "link": 93
+        },
+        {
+          "localized_name": "stem_1",
+          "name": "stem_1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 71
+        },
+        {
+          "localized_name": "stem_2",
+          "name": "stem_2",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 72
+        },
+        {
+          "localized_name": "stem_3",
+          "name": "stem_3",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 73
+        },
+        {
+          "localized_name": "stem_4",
+          "name": "stem_4",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 74
+        },
+        {
+          "localized_name": "stem_5",
+          "name": "stem_5",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 96
+        },
+        {
+          "localized_name": "stem_6",
+          "name": "stem_6",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 97
+        },
+        {
+          "localized_name": "mode",
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "mix_out",
+          "name": "mix_out",
+          "type": "AUDIO",
+          "links": [
+            69
+          ]
+        },
+        {
+          "localized_name": "stem_1_out",
+          "name": "stem_1_out",
+          "type": "AUDIO",
+          "links": [
+            65
+          ]
+        },
+        {
+          "localized_name": "stem_2_out",
+          "name": "stem_2_out",
+          "type": "AUDIO",
+          "links": [
+            66
+          ]
+        },
+        {
+          "localized_name": "stem_3_out",
+          "name": "stem_3_out",
+          "type": "AUDIO",
+          "links": [
+            67
+          ]
+        },
+        {
+          "localized_name": "stem_4_out",
+          "name": "stem_4_out",
+          "type": "AUDIO",
+          "links": [
+            68
+          ]
+        },
+        {
+          "localized_name": "stem_5_out",
+          "name": "stem_5_out",
+          "type": "AUDIO",
+          "links": [
+            98
+          ]
+        },
+        {
+          "localized_name": "stem_6_out",
+          "name": "stem_6_out",
+          "type": "AUDIO",
+          "links": [
+            99
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioStemSwitch",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "both"
+      ],
+      "widgets_values_named": {
+        "mode": "both"
+      },
+      "title": "AudioStemSwitch (Mix + 6 Stems)"
+    },
+    {
+      "id": 56,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3140,
+        20
+      ],
+      "size": [
+        340,
+        145
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 69
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Audio 5-min Final Mix",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_master_mix",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_master_mix",
+        "format": "flac"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 60,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -240
+      ],
+      "size": [
+        1050,
+        125
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "ContinuumPoly by laisve",
+      "properties": {},
+      "widgets_values": [
+        "# ContinuumPoly by laisve\n6-channel hybrid generative music studio (**2 Stable Audio beds** + **3 VST3 Polyrhythm Sequencers** + **1 VST3 Drum Sequencer**), locked to **65 BPM in D natural minor** with **11 / 13 / 17-step** prime-number polyrhythms and **6-stem lossless FLAC export**.\n\n**Quick Start:** Pick your own VST3 synths, drum kit, and effects in Channels 3\u20136 on the bottom row (or select any VST3 group and press **Ctrl+B** to bypass)."
+      ]
+    },
+    {
+      "id": 61,
+      "type": "VST3PolyrhythmSequencer",
+      "pos": [
+        0,
+        880
+      ],
+      "size": [
+        400,
+        904
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "structure_json",
+          "name": "structure_json",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bpm",
+          "name": "bpm",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "step_division",
+          "name": "step_division",
+          "type": "COMBO",
+          "widget": {
+            "name": "step_division"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pattern_steps",
+          "name": "pattern_steps",
+          "type": "INT",
+          "widget": {
+            "name": "pattern_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "root_note",
+          "name": "root_note",
+          "type": "COMBO",
+          "widget": {
+            "name": "root_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale",
+          "name": "scale",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_min",
+          "name": "octave_min",
+          "type": "INT",
+          "widget": {
+            "name": "octave_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_max",
+          "name": "octave_max",
+          "type": "INT",
+          "widget": {
+            "name": "octave_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rest_probability",
+          "name": "rest_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rest_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_probability",
+          "name": "accent_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "accent_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_min",
+          "name": "velocity_min",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_max",
+          "name": "velocity_max",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_velocity",
+          "name": "accent_velocity",
+          "type": "INT",
+          "widget": {
+            "name": "accent_velocity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "gate_ratio",
+          "name": "gate_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "gate_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "swing",
+          "name": "swing",
+          "type": "FLOAT",
+          "widget": {
+            "name": "swing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "INT",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutate_every_bars",
+          "name": "mutate_every_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "mutate_every_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutation_rate",
+          "name": "mutation_rate",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "mutation_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "section_bars",
+          "name": "section_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "section_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_chance",
+          "name": "dropout_chance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "dropout_chance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_seed",
+          "name": "dropout_seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "dropout_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_midi",
+          "name": "export_midi",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_midi"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "midi_filename",
+          "name": "midi_filename",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "midi_filename"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_semitones",
+          "name": "progression_semitones",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "progression_semitones"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_bars",
+          "name": "progression_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "progression_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_quantize_to_scale",
+          "name": "progression_quantize_to_scale",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "progression_quantize_to_scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "active_sections",
+          "name": "active_sections",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "active_sections"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            77
+          ]
+        }
+      ],
+      "title": "Ch 3 VST3 Polyrhythm \u2014 11-Step Bass",
+      "properties": {
+        "Node name for S&R": "VST3PolyrhythmSequencer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        300,
+        65,
+        "1/16 (Sixteenth)",
+        11,
+        "D",
+        "natural_minor",
+        2,
+        3,
+        0.2,
+        0.55,
+        55,
+        85,
+        120,
+        0.65,
+        0,
+        606085924972822,
+        "fixed",
+        44100,
+        "",
+        "",
+        "",
+        false,
+        8,
+        0.1,
+        16,
+        0.15,
+        777,
+        false,
+        "polyrhythm_seq",
+        "",
+        8,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "target_seconds": 300,
+        "bpm": 65,
+        "step_division": "1/16 (Sixteenth)",
+        "pattern_steps": 11,
+        "root_note": "D",
+        "scale": "natural_minor",
+        "octave_min": 2,
+        "octave_max": 3,
+        "rest_probability": 0.2,
+        "accent_probability": 0.55,
+        "velocity_min": 55,
+        "velocity_max": 85,
+        "accent_velocity": 120,
+        "gate_ratio": 0.65,
+        "swing": 0,
+        "seed": 606085924972822,
+        "control_after_generate": "fixed",
+        "sample_rate": 44100,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "print_params_to_console": false,
+        "mutate_every_bars": 8,
+        "mutation_rate": 0.1,
+        "section_bars": 16,
+        "dropout_chance": 0.15,
+        "dropout_seed": 777,
+        "export_midi": false,
+        "midi_filename": "polyrhythm_seq",
+        "progression_semitones": "",
+        "progression_bars": 8,
+        "progression_quantize_to_scale": "",
+        "active_sections": ""
+      }
+    },
+    {
+      "id": 62,
+      "type": "VST3PolyrhythmSequencer",
+      "pos": [
+        760,
+        880
+      ],
+      "size": [
+        400,
+        904
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "structure_json",
+          "name": "structure_json",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bpm",
+          "name": "bpm",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "step_division",
+          "name": "step_division",
+          "type": "COMBO",
+          "widget": {
+            "name": "step_division"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pattern_steps",
+          "name": "pattern_steps",
+          "type": "INT",
+          "widget": {
+            "name": "pattern_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "root_note",
+          "name": "root_note",
+          "type": "COMBO",
+          "widget": {
+            "name": "root_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale",
+          "name": "scale",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_min",
+          "name": "octave_min",
+          "type": "INT",
+          "widget": {
+            "name": "octave_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_max",
+          "name": "octave_max",
+          "type": "INT",
+          "widget": {
+            "name": "octave_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rest_probability",
+          "name": "rest_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rest_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_probability",
+          "name": "accent_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "accent_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_min",
+          "name": "velocity_min",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_max",
+          "name": "velocity_max",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_velocity",
+          "name": "accent_velocity",
+          "type": "INT",
+          "widget": {
+            "name": "accent_velocity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "gate_ratio",
+          "name": "gate_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "gate_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "swing",
+          "name": "swing",
+          "type": "FLOAT",
+          "widget": {
+            "name": "swing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "INT",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutate_every_bars",
+          "name": "mutate_every_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "mutate_every_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutation_rate",
+          "name": "mutation_rate",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "mutation_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "section_bars",
+          "name": "section_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "section_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_chance",
+          "name": "dropout_chance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "dropout_chance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_seed",
+          "name": "dropout_seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "dropout_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_midi",
+          "name": "export_midi",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_midi"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "midi_filename",
+          "name": "midi_filename",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "midi_filename"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_semitones",
+          "name": "progression_semitones",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "progression_semitones"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_bars",
+          "name": "progression_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "progression_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_quantize_to_scale",
+          "name": "progression_quantize_to_scale",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "progression_quantize_to_scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "active_sections",
+          "name": "active_sections",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "active_sections"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "title": "Ch 4 VST3 Polyrhythm \u2014 13-Step Arp",
+      "properties": {
+        "Node name for S&R": "VST3PolyrhythmSequencer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        300,
+        65,
+        "1/8 (Eighth)",
+        13,
+        "D",
+        "natural_minor",
+        3,
+        4,
+        0.5,
+        0.35,
+        55,
+        85,
+        120,
+        0.65,
+        0,
+        740674487416707,
+        "fixed",
+        44100,
+        "",
+        "",
+        "",
+        false,
+        8,
+        0.25,
+        8,
+        0.4,
+        777,
+        false,
+        "polyrhythm_seq",
+        "",
+        8,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "target_seconds": 300,
+        "bpm": 65,
+        "step_division": "1/8 (Eighth)",
+        "pattern_steps": 13,
+        "root_note": "D",
+        "scale": "natural_minor",
+        "octave_min": 3,
+        "octave_max": 4,
+        "rest_probability": 0.5,
+        "accent_probability": 0.35,
+        "velocity_min": 55,
+        "velocity_max": 85,
+        "accent_velocity": 120,
+        "gate_ratio": 0.65,
+        "swing": 0,
+        "seed": 740674487416707,
+        "control_after_generate": "fixed",
+        "sample_rate": 44100,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "print_params_to_console": false,
+        "mutate_every_bars": 8,
+        "mutation_rate": 0.25,
+        "section_bars": 8,
+        "dropout_chance": 0.4,
+        "dropout_seed": 777,
+        "export_midi": false,
+        "midi_filename": "polyrhythm_seq",
+        "progression_semitones": "",
+        "progression_bars": 8,
+        "progression_quantize_to_scale": "",
+        "active_sections": ""
+      }
+    },
+    {
+      "id": 63,
+      "type": "VST3EffectProcessor",
+      "pos": [
+        1200,
+        880
+      ],
+      "size": [
+        400,
+        448
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 79
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "wet_dry_mix",
+          "name": "wet_dry_mix",
+          "type": "FLOAT",
+          "widget": {
+            "name": "wet_dry_mix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bypass",
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "plugin_name",
+          "name": "plugin_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "plugin_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_param",
+          "name": "lfo_param",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "lfo_param"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_bpm",
+          "name": "lfo_bpm",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_cycle_bars",
+          "name": "lfo_cycle_bars",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_cycle_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_shape",
+          "name": "lfo_shape",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "lfo_shape"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_min",
+          "name": "lfo_min",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_max",
+          "name": "lfo_max",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_phase",
+          "name": "lfo_phase",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_phase"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VST3EffectProcessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        0.5,
+        false,
+        "",
+        "",
+        "",
+        "",
+        false,
+        "",
+        65,
+        16,
+        "sine",
+        0.15,
+        0.85,
+        0
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "wet_dry_mix": 0.5,
+        "bypass": false,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "plugin_name": "",
+        "print_params_to_console": false,
+        "lfo_param": "",
+        "lfo_bpm": 65,
+        "lfo_cycle_bars": 16,
+        "lfo_shape": "sine",
+        "lfo_min": 0.15,
+        "lfo_max": 0.85,
+        "lfo_phase": 0
+      },
+      "title": "Ch 4 VST3 Effect (Delay / Reverb)"
+    },
+    {
+      "id": 65,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        1690,
+        1610
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 89
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            82,
+            96
+          ]
+        }
+      ],
+      "title": "Ch 5 Volume (-10 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -10
+      ],
+      "widgets_values_named": {
+        "volume": -10
+      }
+    },
+    {
+      "id": 66,
+      "type": "AudioMerge",
+      "pos": [
+        2260,
+        240
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 83
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 82
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "merge_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            92
+          ]
+        }
+      ],
+      "title": "Mix: + Drums (Ch 5)",
+      "properties": {
+        "Node name for S&R": "AudioMerge",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "widgets_values_named": {
+        "merge_method": "add"
+      }
+    },
+    {
+      "id": 70,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3560,
+        380
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 98
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Stem 05 (Drums)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/05_drums",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/05_drums",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 71,
+      "type": "VST3DrumSequencer",
+      "pos": [
+        1690,
+        880
+      ],
+      "size": [
+        400,
+        688
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "structure_json",
+          "name": "structure_json",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bpm",
+          "name": "bpm",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "groove_style",
+          "name": "groove_style",
+          "type": "COMBO",
+          "widget": {
+            "name": "groove_style"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "hat_density",
+          "name": "hat_density",
+          "type": "FLOAT",
+          "widget": {
+            "name": "hat_density"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "variation_chance",
+          "name": "variation_chance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "variation_chance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "swing",
+          "name": "swing",
+          "type": "FLOAT",
+          "widget": {
+            "name": "swing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "INT",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "section_bars",
+          "name": "section_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "section_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_chance",
+          "name": "dropout_chance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "dropout_chance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_seed",
+          "name": "dropout_seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "dropout_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "kick_note",
+          "name": "kick_note",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "kick_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "snare_note",
+          "name": "snare_note",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "snare_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "clap_note",
+          "name": "clap_note",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "clap_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "closed_hat_note",
+          "name": "closed_hat_note",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "closed_hat_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "open_hat_note",
+          "name": "open_hat_note",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "open_hat_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_midi",
+          "name": "export_midi",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_midi"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "midi_filename",
+          "name": "midi_filename",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "midi_filename"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "active_sections",
+          "name": "active_sections",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "active_sections"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VST3DrumSequencer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        300,
+        65,
+        "four_on_the_floor",
+        0.75,
+        0.4,
+        0,
+        173666213264173,
+        "fixed",
+        44100,
+        "",
+        "",
+        "",
+        false,
+        8,
+        0.2,
+        777,
+        36,
+        38,
+        39,
+        42,
+        46,
+        false,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "target_seconds": 300,
+        "bpm": 65,
+        "groove_style": "four_on_the_floor",
+        "hat_density": 0.75,
+        "variation_chance": 0.4,
+        "swing": 0,
+        "seed": 173666213264173,
+        "control_after_generate": "fixed",
+        "sample_rate": 44100,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "print_params_to_console": false,
+        "section_bars": 8,
+        "dropout_chance": 0.2,
+        "dropout_seed": 777,
+        "kick_note": 36,
+        "snare_note": 38,
+        "clap_note": 39,
+        "closed_hat_note": 42,
+        "open_hat_note": 46,
+        "export_midi": false,
+        "midi_filename": "",
+        "active_sections": ""
+      },
+      "title": "Ch 5 VST3 Drum Sequencer (65 BPM)"
+    },
+    {
+      "id": 72,
+      "type": "VST3EffectProcessor",
+      "pos": [
+        2130,
+        1370
+      ],
+      "size": [
+        400,
+        448
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 88
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "wet_dry_mix",
+          "name": "wet_dry_mix",
+          "type": "FLOAT",
+          "widget": {
+            "name": "wet_dry_mix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bypass",
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "plugin_name",
+          "name": "plugin_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "plugin_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_param",
+          "name": "lfo_param",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "lfo_param"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_bpm",
+          "name": "lfo_bpm",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_cycle_bars",
+          "name": "lfo_cycle_bars",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_cycle_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_shape",
+          "name": "lfo_shape",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "lfo_shape"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_min",
+          "name": "lfo_min",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_max",
+          "name": "lfo_max",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_phase",
+          "name": "lfo_phase",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_phase"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            89
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VST3EffectProcessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        0.5,
+        false,
+        "",
+        "",
+        "",
+        "",
+        false,
+        "",
+        65,
+        16,
+        "sine",
+        0.15,
+        0.85,
+        0
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "wet_dry_mix": 0.5,
+        "bypass": false,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "plugin_name": "",
+        "print_params_to_console": false,
+        "lfo_param": "",
+        "lfo_bpm": 65,
+        "lfo_cycle_bars": 16,
+        "lfo_shape": "sine",
+        "lfo_min": 0.15,
+        "lfo_max": 0.85,
+        "lfo_phase": 0
+      },
+      "title": "Ch 5 VST3 FX 2 (Dub Delay)"
+    },
+    {
+      "id": 73,
+      "type": "VST3EffectProcessor",
+      "pos": [
+        2130,
+        880
+      ],
+      "size": [
+        400,
+        448
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 87
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "wet_dry_mix",
+          "name": "wet_dry_mix",
+          "type": "FLOAT",
+          "widget": {
+            "name": "wet_dry_mix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bypass",
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "plugin_name",
+          "name": "plugin_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "plugin_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_param",
+          "name": "lfo_param",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "lfo_param"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_bpm",
+          "name": "lfo_bpm",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_cycle_bars",
+          "name": "lfo_cycle_bars",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_cycle_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_shape",
+          "name": "lfo_shape",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "lfo_shape"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_min",
+          "name": "lfo_min",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_max",
+          "name": "lfo_max",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_phase",
+          "name": "lfo_phase",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_phase"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VST3EffectProcessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        0.5,
+        false,
+        "",
+        "",
+        "",
+        "",
+        false,
+        "",
+        65,
+        16,
+        "sine",
+        0.15,
+        0.85,
+        0
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "wet_dry_mix": 0.5,
+        "bypass": false,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "plugin_name": "",
+        "print_params_to_console": false,
+        "lfo_param": "",
+        "lfo_bpm": 65,
+        "lfo_cycle_bars": 16,
+        "lfo_shape": "sine",
+        "lfo_min": 0.15,
+        "lfo_max": 0.85,
+        "lfo_phase": 0
+      },
+      "title": "Ch 5 VST3 FX 1 (Drum Punch / Comp)"
+    },
+    {
+      "id": 74,
+      "type": "VST3PolyrhythmSequencer",
+      "pos": [
+        2620,
+        880
+      ],
+      "size": [
+        400,
+        904
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "structure_json",
+          "name": "structure_json",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_seconds",
+          "name": "target_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_seconds"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bpm",
+          "name": "bpm",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "step_division",
+          "name": "step_division",
+          "type": "COMBO",
+          "widget": {
+            "name": "step_division"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pattern_steps",
+          "name": "pattern_steps",
+          "type": "INT",
+          "widget": {
+            "name": "pattern_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "root_note",
+          "name": "root_note",
+          "type": "COMBO",
+          "widget": {
+            "name": "root_note"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scale",
+          "name": "scale",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_min",
+          "name": "octave_min",
+          "type": "INT",
+          "widget": {
+            "name": "octave_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "octave_max",
+          "name": "octave_max",
+          "type": "INT",
+          "widget": {
+            "name": "octave_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rest_probability",
+          "name": "rest_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rest_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_probability",
+          "name": "accent_probability",
+          "type": "FLOAT",
+          "widget": {
+            "name": "accent_probability"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_min",
+          "name": "velocity_min",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "velocity_max",
+          "name": "velocity_max",
+          "type": "INT",
+          "widget": {
+            "name": "velocity_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "accent_velocity",
+          "name": "accent_velocity",
+          "type": "INT",
+          "widget": {
+            "name": "accent_velocity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "gate_ratio",
+          "name": "gate_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "gate_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "swing",
+          "name": "swing",
+          "type": "FLOAT",
+          "widget": {
+            "name": "swing"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sample_rate",
+          "name": "sample_rate",
+          "type": "INT",
+          "widget": {
+            "name": "sample_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutate_every_bars",
+          "name": "mutate_every_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "mutate_every_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mutation_rate",
+          "name": "mutation_rate",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "mutation_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "section_bars",
+          "name": "section_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "section_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_chance",
+          "name": "dropout_chance",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "dropout_chance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dropout_seed",
+          "name": "dropout_seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "dropout_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "export_midi",
+          "name": "export_midi",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "export_midi"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "midi_filename",
+          "name": "midi_filename",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "midi_filename"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_semitones",
+          "name": "progression_semitones",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "progression_semitones"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_bars",
+          "name": "progression_bars",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "progression_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "progression_quantize_to_scale",
+          "name": "progression_quantize_to_scale",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "progression_quantize_to_scale"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "active_sections",
+          "name": "active_sections",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "active_sections"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            90
+          ]
+        }
+      ],
+      "title": "Ch 6 VST3 Polyrhythm \u2014 17-Step Pads",
+      "properties": {
+        "Node name for S&R": "VST3PolyrhythmSequencer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        300,
+        65,
+        "1/8 (Eighth)",
+        17,
+        "D",
+        "natural_minor",
+        2,
+        3,
+        0.75,
+        0.35,
+        55,
+        85,
+        120,
+        1,
+        0,
+        1054709504998711,
+        "fixed",
+        44100,
+        "",
+        "",
+        "",
+        false,
+        16,
+        0.15,
+        8,
+        0.2,
+        888,
+        false,
+        "polyrhythm_seq",
+        "",
+        8,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "target_seconds": 300,
+        "bpm": 65,
+        "step_division": "1/8 (Eighth)",
+        "pattern_steps": 17,
+        "root_note": "D",
+        "scale": "natural_minor",
+        "octave_min": 2,
+        "octave_max": 3,
+        "rest_probability": 0.75,
+        "accent_probability": 0.35,
+        "velocity_min": 55,
+        "velocity_max": 85,
+        "accent_velocity": 120,
+        "gate_ratio": 1,
+        "swing": 0,
+        "seed": 1054709504998711,
+        "control_after_generate": "fixed",
+        "sample_rate": 44100,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "print_params_to_console": false,
+        "mutate_every_bars": 16,
+        "mutation_rate": 0.15,
+        "section_bars": 8,
+        "dropout_chance": 0.2,
+        "dropout_seed": 888,
+        "export_midi": false,
+        "midi_filename": "polyrhythm_seq",
+        "progression_semitones": "",
+        "progression_bars": 8,
+        "progression_quantize_to_scale": "",
+        "active_sections": ""
+      }
+    },
+    {
+      "id": 75,
+      "type": "VST3EffectProcessor",
+      "pos": [
+        3060,
+        880
+      ],
+      "size": [
+        400,
+        448
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 90
+        },
+        {
+          "localized_name": "vst3_plugin",
+          "name": "vst3_plugin",
+          "type": "COMBO",
+          "widget": {
+            "name": "vst3_plugin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_file",
+          "name": "preset_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset_file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "wet_dry_mix",
+          "name": "wet_dry_mix",
+          "type": "FLOAT",
+          "widget": {
+            "name": "wet_dry_mix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "bypass",
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vst3_path",
+          "name": "vst3_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "vst3_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preset_path",
+          "name": "preset_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "preset_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "param_overrides",
+          "name": "param_overrides",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "param_overrides"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "plugin_name",
+          "name": "plugin_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "plugin_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "print_params_to_console",
+          "name": "print_params_to_console",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "print_params_to_console"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_param",
+          "name": "lfo_param",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "lfo_param"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_bpm",
+          "name": "lfo_bpm",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_bpm"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_cycle_bars",
+          "name": "lfo_cycle_bars",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_cycle_bars"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_shape",
+          "name": "lfo_shape",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "lfo_shape"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_min",
+          "name": "lfo_min",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_min"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_max",
+          "name": "lfo_max",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_max"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lfo_phase",
+          "name": "lfo_phase",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "lfo_phase"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            91
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VST3EffectProcessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "None",
+        "None",
+        1,
+        false,
+        "",
+        "",
+        "",
+        "",
+        false,
+        "",
+        65,
+        16,
+        "sine",
+        0.15,
+        0.85,
+        0
+      ],
+      "widgets_values_named": {
+        "vst3_plugin": "None",
+        "preset_file": "None",
+        "wet_dry_mix": 1,
+        "bypass": false,
+        "vst3_path": "",
+        "preset_path": "",
+        "param_overrides": "",
+        "plugin_name": "",
+        "print_params_to_console": false,
+        "lfo_param": "",
+        "lfo_bpm": 65,
+        "lfo_cycle_bars": 16,
+        "lfo_shape": "sine",
+        "lfo_min": 0.15,
+        "lfo_max": 0.85,
+        "lfo_phase": 0
+      },
+      "title": "Ch 6 VST3 Effect (Lush Reverb)"
+    },
+    {
+      "id": 76,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        3060,
+        1380
+      ],
+      "size": [
+        230,
+        58
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 91
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "INT",
+          "widget": {
+            "name": "volume"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            94,
+            97
+          ]
+        }
+      ],
+      "title": "Ch 6 Volume (-4 dB)",
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -4
+      ],
+      "widgets_values_named": {
+        "volume": -4
+      }
+    },
+    {
+      "id": 77,
+      "type": "AudioMerge",
+      "pos": [
+        2520,
+        160
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 92
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 94
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "merge_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            93
+          ]
+        }
+      ],
+      "title": "Master Mix (All 6 Ch)",
+      "properties": {
+        "Node name for S&R": "AudioMerge",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "widgets_values_named": {
+        "merge_method": "add"
+      }
+    },
+    {
+      "id": 78,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        3890,
+        380
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 99
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "title": "Save Stem 06 (Pads 17-Step)",
+      "properties": {
+        "Node name for S&R": "SaveAudioAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "audio/continuumpoly_stems/06_vst_pads",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/continuumpoly_stems/06_vst_pads",
+        "format": "flac"
+      },
+      "color": "#332922",
+      "bgcolor": "#593930"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      2,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      2,
+      0,
+      30,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      1,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      1,
+      0,
+      32,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      1,
+      2,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      1,
+      2,
+      33,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      3,
+      0,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      3,
+      0,
+      32,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      10,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      11,
+      0,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      16,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      17,
+      13,
+      0,
+      14,
+      0,
+      "AUDIO"
+    ],
+    [
+      18,
+      14,
+      0,
+      15,
+      0,
+      "AUDIO"
+    ],
+    [
+      19,
+      15,
+      0,
+      40,
+      0,
+      "AUDIO"
+    ],
+    [
+      29,
+      25,
+      0,
+      40,
+      1,
+      "AUDIO"
+    ],
+    [
+      34,
+      30,
+      0,
+      32,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      35,
+      31,
+      0,
+      32,
+      3,
+      "LATENT"
+    ],
+    [
+      36,
+      32,
+      0,
+      33,
+      0,
+      "LATENT"
+    ],
+    [
+      37,
+      33,
+      0,
+      34,
+      0,
+      "AUDIO"
+    ],
+    [
+      38,
+      34,
+      0,
+      35,
+      0,
+      "AUDIO"
+    ],
+    [
+      41,
+      40,
+      0,
+      41,
+      0,
+      "AUDIO"
+    ],
+    [
+      43,
+      35,
+      0,
+      43,
+      0,
+      "AUDIO"
+    ],
+    [
+      49,
+      49,
+      0,
+      43,
+      1,
+      "AUDIO"
+    ],
+    [
+      50,
+      43,
+      0,
+      41,
+      1,
+      "AUDIO"
+    ],
+    [
+      71,
+      15,
+      0,
+      54,
+      1,
+      "AUDIO"
+    ],
+    [
+      72,
+      25,
+      0,
+      54,
+      2,
+      "AUDIO"
+    ],
+    [
+      73,
+      35,
+      0,
+      54,
+      3,
+      "AUDIO"
+    ],
+    [
+      74,
+      49,
+      0,
+      54,
+      4,
+      "AUDIO"
+    ],
+    [
+      77,
+      61,
+      0,
+      25,
+      0,
+      "AUDIO"
+    ],
+    [
+      79,
+      62,
+      0,
+      63,
+      0,
+      "AUDIO"
+    ],
+    [
+      80,
+      63,
+      0,
+      49,
+      0,
+      "AUDIO"
+    ],
+    [
+      82,
+      65,
+      0,
+      66,
+      1,
+      "AUDIO"
+    ],
+    [
+      83,
+      41,
+      0,
+      66,
+      0,
+      "AUDIO"
+    ],
+    [
+      87,
+      71,
+      0,
+      73,
+      0,
+      "AUDIO"
+    ],
+    [
+      88,
+      73,
+      0,
+      72,
+      0,
+      "AUDIO"
+    ],
+    [
+      89,
+      72,
+      0,
+      65,
+      0,
+      "AUDIO"
+    ],
+    [
+      90,
+      74,
+      0,
+      75,
+      0,
+      "AUDIO"
+    ],
+    [
+      91,
+      75,
+      0,
+      76,
+      0,
+      "AUDIO"
+    ],
+    [
+      92,
+      66,
+      0,
+      77,
+      0,
+      "AUDIO"
+    ],
+    [
+      93,
+      77,
+      0,
+      54,
+      0,
+      "AUDIO"
+    ],
+    [
+      94,
+      76,
+      0,
+      77,
+      1,
+      "AUDIO"
+    ],
+    [
+      65,
+      54,
+      1,
+      50,
+      0,
+      "AUDIO"
+    ],
+    [
+      66,
+      54,
+      2,
+      51,
+      0,
+      "AUDIO"
+    ],
+    [
+      67,
+      54,
+      3,
+      52,
+      0,
+      "AUDIO"
+    ],
+    [
+      68,
+      54,
+      4,
+      53,
+      0,
+      "AUDIO"
+    ],
+    [
+      69,
+      54,
+      0,
+      56,
+      0,
+      "AUDIO"
+    ],
+    [
+      96,
+      65,
+      0,
+      54,
+      5,
+      "AUDIO"
+    ],
+    [
+      97,
+      76,
+      0,
+      54,
+      6,
+      "AUDIO"
+    ],
+    [
+      98,
+      54,
+      5,
+      70,
+      0,
+      "AUDIO"
+    ],
+    [
+      99,
+      54,
+      6,
+      78,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Model and Clip",
+      "bounding": [
+        -30,
+        -65,
+        380,
+        565
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Channel 1 - PAD BED (Stable Audio)",
+      "bounding": [
+        375,
+        -65,
+        1565,
+        405
+      ],
+      "color": "#556",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Channel 2 - TEXTURE FX (Stable Audio)",
+      "bounding": [
+        375,
+        355,
+        1565,
+        405
+      ],
+      "color": "#88A",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "MIXER & STEM SWITCH",
+      "bounding": [
+        1970,
+        -65,
+        1110,
+        440
+      ],
+      "color": "#b58b2a",
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "FINAL MIX",
+      "bounding": [
+        3115,
+        -65,
+        390,
+        260
+      ],
+      "color": "#8A8",
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "FINAL HI-FI STEMS (6x FLAC)",
+      "bounding": [
+        3535,
+        -65,
+        685,
+        625
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Channel 3 - 11-STEP BASS (VST3 Polyrhythm)",
+      "bounding": [
+        -30,
+        815,
+        730,
+        1020
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Channel 4 - 13-STEP ARP (VST3 Polyrhythm + FX)",
+      "bounding": [
+        730,
+        815,
+        900,
+        1020
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Channel 5 - DRUMS (VST3 Drum Seq + FX)",
+      "bounding": [
+        1660,
+        815,
+        900,
+        1020
+      ],
+      "color": "#b58b2a",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Channel 6 - 17-STEP PADS (VST3 Polyrhythm + FX)",
+      "bounding": [
+        2590,
+        815,
+        900,
+        1020
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.38,
+      "offset": [
+        120,
+        320
+      ]
+    },
+    "anomalous_hashes": {
+      "1_stable-audio-one-model.safetensors": {
+        "hash": "",
+        "size": 4853889016
+      }
+    }
+  },
+  "version": 0.4
+}

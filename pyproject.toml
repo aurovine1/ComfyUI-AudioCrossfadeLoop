@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-audiocrossfadeloop"
+description = "Seamless equal-power crossfade looping, stereo auto-panning, peak normalization, and mix/stem routing for generative ambient audio in ComfyUI."
+version = "1.0.0"
+license = { text = "MIT" }
+authors = [
+    { name = "Kenneth I Foster" }
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/aurovine1/ComfyUI-AudioCrossfadeLoop"
+
+[tool.comfy]
+PublisherId = "aurovine1"
+DisplayName = "ComfyUI Audio Crossfade Loop"
+Icon = ""
